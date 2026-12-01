@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b17" />
+  <meta name="description" content="Islamic Learning Hub — Quran, Tajweed, Islamic knowledge and daily learning." />
+  <title>Islamic Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Islamic Learning Hub home">
+        <span class="brand-mark">۞</span>
+        <span class="brand-copy"><strong>ILH</strong><small>LEARN WITH PURPOSE</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="languageToggle" aria-label="Change language" title="Change language">ع / OM</button>
+        <button class="avatar" id="profileShortcut" aria-label="Open profile">A</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="homePage">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" data-i18n="welcomeBack">AS-SALĀMU ʿALAYKUM</p>
+            <h1><span data-i18n="welcomeTitle">Your path to</span><br><em data-i18n="knowledge">beneficial knowledge.</em></h1>
+            <p class="muted welcome-sub" data-i18n="welcomeSub">Small steps. Consistent learning. By the permission of Allah.</p>
+          </div>
+          <div class="ornament" aria-hidden="true">۞</div>
+        </div>
+
+        <div class="daily-card">
+          <div class="daily-top"><span class="pill"><span class="live-dot"></span><span data-i18n="dailyFocus">DAILY FOCUS</span></span><span class="date-label" id="todayDate"></span></div>
+          <p class="arabic verse" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+          <p class="verse-translation" data-i18n="verseTranslation">“My Lord, increase me in knowledge.”</p>
+          <span class="verse-ref">Qur’an 20:114</span>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</p><h2 data-i18n="continueLearning">Continue learning</h2></div>
+          <button class="text-btn" data-go="courses" data-i18n="viewAll">View all ↗</button>
+        </div>
+        <div class="progress-card">
+          <div class="progress-icon">✦</div>
+          <div class="progress-info"><strong data-i18n="learningProgress">Your learning progress</strong><span id="progressLabel">0 of 6 sections explored</span><div class="progress-track"><span id="overallProgress"></span></div></div>
+          <strong class="progress-percent" id="progressPercent">0%</strong>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="learningSpaces">Learning spaces</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card quran" data-go="quran"><span class="feature-symbol">۞</span><span class="feature-title" data-i18n="quran">Quran & Tajweed</span><span class="feature-desc" data-i18n="quranDesc">Recitation foundations</span><span class="card-arrow">↗</span></button>
+          <button class="feature-card library" data-go="library"><span class="feature-symbol">▤</span><span class="feature-title" data-i18n="library">Islamic Library</span><span class="feature-desc" data-i18n="libraryDesc">Books and reading</span><span class="card-arrow">↗</span></button>
+          <button class="feature-card quiz" data-go="quiz"><span class="feature-symbol">✧</span><span class="feature-title" data-i18n="quizzes">Knowledge Quizzes</span><span class="feature-desc" data-i18n="quizDesc">Test what you learn</span><span class="card-arrow">↗</span></button>
+          <button class="feature-card arabic" data-go="arabic"><span class="feature-symbol arabic-symbol">ض</span><span class="feature-title" data-i18n="arabic">Arabic Learning</span><span class="feature-desc" data-i18n="arabicDesc">Words and meanings</span><span class="card-arrow">↗</span></button>
+          <button class="feature-card adhkar" data-go="adhkar"><span class="feature-symbol">☾</span><span class="feature-title" data-i18n="adhkar">Daily Adhkar</span><span class="feature-desc" data-i18n="adhkarDesc">Remember Allah daily</span><span class="card-arrow">↗</span></button>
+          <button class="feature-card profile-feature" data-go="profile"><span class="feature-symbol">◎</span><span class="feature-title" data-i18n="myProgress">My Progress</span><span class="feature-desc" data-i18n="profileDesc">Your learning journey</span><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="quote-strip"><span>“</span><p data-i18n="quote">Whoever takes a path in search of knowledge, Allah will make easy for him a path to Paradise.</p><small>— Ṣaḥīḥ Muslim 2699</small></div>
+      </section>
+
+      <section class="page" id="coursesPage">
+        <div class="page-heading"><p class="eyebrow" data-i18n="learningSpaces">LEARNING SPACES</p><h1 data-i18n="allLearning">All learning</h1><p class="muted" data-i18n="allLearningSub">Choose a subject and grow at your own pace.</p></div>
+        <div class="course-list">
+          <button class="course-row" data-go="quran"><span class="course-icon">۞</span><span><strong data-i18n="quran">Quran & Tajweed</strong><small data-i18n="quranDesc">Recitation foundations</small></span><span class="row-arrow">↗</span></button>
+          <button class="course-row" data-go="library"><span class="course-icon">▤</span><span><strong data-i18n="library">Islamic Library</strong><small data-i18n="libraryDesc">Books and reading</small></span><span class="row-arrow">↗</span></button>
+          <button class="course-row" data-go="quiz"><span class="course-icon">✧</span><span><strong data-i18n="quizzes">Knowledge Quizzes</strong><small data-i18n="quizDesc">Test what you learn</small></span><span class="row-arrow">↗</span></button>
+          <button class="course-row" data-go="arabic"><span class="course-icon">ض</span><span><strong data-i18n="arabic">Arabic Learning</strong><small data-i18n="arabicDesc">Words and meanings</small></span><span class="row-arrow">↗</span></button>
+          <button class="course-row" data-go="adhkar"><span class="course-icon">☾</span><span><strong data-i18n="adhkar">Daily Adhkar</strong><small data-i18n="adhkarDesc">Remember Allah daily</small></span><span class="row-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="quranPage">
+        <div class="page-heading"><p class="eyebrow">QURAN STUDY</p><h1 data-i18n="quran">Quran & Tajweed</h1><p class="muted" data-i18n="quranIntro">Build a beautiful relationship with the Book of Allah.</p></div>
+        <div class="hero-panel"><span class="panel-kicker" data-i18n="startHere">START HERE</span><p class="arabic hero-arabic" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p><p class="muted" data-i18n="fatihaMeaning">All praise is for Allah, Lord of all worlds.</p><span class="verse-ref">Al-Fātiḥah · 1:2</span></div>
+        <h2 class="subheading" data-i18n="tajweedPath">Tajweed learning path</h2>
+        <div class="lesson-list" id="tajweedLessons">
+          <button class="lesson-row" data-lesson="0"><span class="lesson-number">01</span><span><strong data-i18n="lesson1">Why learn Tajweed?</strong><small data-i18n="lesson1Sub">Purpose and importance</small></span><span class="lesson-status">›</span></button>
+          <button class="lesson-row" data-lesson="1"><span class="lesson-number">02</span><span><strong data-i18n="lesson2">Arabic letter articulation</strong><small data-i18n="lesson2Sub">Makharij al-Huruf</small></span><span class="lesson-status">›</span></button>
+          <button class="lesson-row" data-lesson="2"><span class="lesson-number">03</span><span><strong data-i18n="lesson3">The short vowels</strong><small data-i18n="lesson3Sub">Fatḥah, Kasrah and Ḍammah</small></span><span class="lesson-status">›</span></button>
+          <button class="lesson-row" data-lesson="3"><span class="lesson-number">04</span><span><strong data-i18n="lesson4">Rules of Nūn Sākinah</strong><small data-i18n="lesson4Sub">Izhar, Idgham, Iqlab, Ikhfa</small></span><span class="lesson-status">›</span></button>
+        </div>
+        <p class="notice">Learning samples only. Verify recitation with a qualified teacher. Full Quran text and audio can be added with properly licensed, verified sources.</p>
+      </section>
+
+      <section class="page" id="libraryPage">
+        <div class="page-heading"><p class="eyebrow">READ & REFLECT</p><h1 data-i18n="library">Islamic Library</h1><p class="muted" data-i18n="libraryIntro">A growing collection for thoughtful learning.</p></div>
+        <label class="search-box"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search resources..." data-placeholder="searchResources" /></label>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="all" data-i18n="all">All</button><button class="filter-chip" data-filter="seerah" data-i18n="seerah">Seerah</button><button class="filter-chip" data-filter="tajweed" data-i18n="tajweed">Tajweed</button><button class="filter-chip" data-filter="hadith" data-i18n="hadith">Hadith</button></div>
+        <div class="resource-list" id="resourceList">
+          <article class="resource-card" data-category="tajweed" data-search="hidayatul lisan tajweed children هداية اللسان"><div class="book-cover cover-green">ه</div><div class="resource-info"><span class="resource-tag">TAJWEED</span><strong>هداية اللسان في تجويد القرآن للأطفال</strong><small data-i18n="sampleResource">Sample resource · Arabic</small><button class="small-link" data-bookmark="hidaya" data-i18n="saveResource">☆ Save resource</button></div></article>
+          <article class="resource-card" data-category="seerah" data-search="seerah prophet biography السيرة"><div class="book-cover cover-gold">س</div><div class="resource-info"><span class="resource-tag">SEERAH</span><strong data-i18n="seerahIntro">Introduction to the Prophetic Seerah</strong><small data-i18n="sampleLesson">Sample lesson · Arabic / Afaan Oromoo</small><button class="small-link" data-bookmark="seerah-intro" data-i18n="saveResource">☆ Save resource</button></div></article>
+          <article class="resource-card" data-category="hadith" data-search="forty hadith nawawi حديث"><div class="book-cover cover-blue">ح</div><div class="resource-info"><span class="resource-tag">HADITH</span><strong data-i18n="hadithIntro">Introduction to the Forty Hadith</strong><small data-i18n="sampleLesson">Sample lesson · Arabic / Afaan Oromoo</small><button class="small-link" data-bookmark="hadith-40" data-i18n="saveResource">☆ Save resource</button></div></article>
+        </div>
+        <p class="notice">The library currently contains sample entries, not downloadable books. Add only materials you own or have permission to distribute.</p>
+      </section>
+
+      <section class="page" id="quizPage">
+        <div class="page-heading"><p class="eyebrow">TEST YOUR KNOWLEDGE</p><h1 data-i18n="quizzes">Knowledge Quizzes</h1><p class="muted" data-i18n="quizIntro">Learn, reflect, and check your understanding.</p></div>
+        <div class="quiz-card">
+          <div class="quiz-meta"><span class="pill">BEGINNER</span><span id="quizCounter">QUESTION 1 / 5</span></div>
+          <div class="quiz-progress"><span id="quizProgress"></span></div>
+          <h2 id="questionText">Which surah is recited in every rak‘ah of the obligatory prayer?</h2>
+          <div class="arabic question-arabic" id="questionArabic" dir="rtl" lang="ar">مَا السُّورَةُ الَّتِي تُقْرَأُ فِي كُلِّ رَكْعَةٍ؟</div>
+          <div class="answer-list" id="answerList"></div>
+          <p class="answer-feedback" id="answerFeedback" aria-live="polite"></p>
+          <button class="primary-btn full-btn" id="nextQuestion" disabled data-i18n="nextQuestion">Next question</button>
+        </div>
+        <p class="notice">Quiz answers are educational prompts. Consult qualified scholars for detailed religious rulings.</p>
+      </section>
+
+      <section class="page" id="arabicPage">
+        <div class="page-heading"><p class="eyebrow">LANGUAGE STUDIO</p><h1 data-i18n="arabic">Arabic Learning</h1><p class="muted" data-i18n="arabicIntro">Build your Arabic vocabulary one word at a time.</p></div>
+        <div class="word-card">
+          <span class="word-count" id="wordCount">WORD 1 OF 5</span>
+          <p class="arabic vocabulary-word" id="vocabArabic" lang="ar" dir="rtl">عِلْمٌ</p>
+          <h2 id="vocabMeaning">Knowledge</h2>
+          <p class="vocab-oromo" id="vocabOromo">Beekumsa</p>
+          <div class="word-actions"><button class="secondary-btn" id="prevWord">←</button><button class="primary-btn" id="nextWord" data-i18n="nextWord">Next word →</button></div>
+        </div>
+        <div class="tip-card"><span>✦</span><p data-i18n="arabicTip">Say the word aloud, notice its vowels, and use it in a sentence.</p></div>
+      </section>
+
+      <section class="page" id="adhkarPage">
+        <div class="page-heading"><p class="eyebrow">DAILY REMEMBRANCE</p><h1 data-i18n="adhkar">Daily Adhkar</h1><p class="muted" data-i18n="adhkarIntro">A quiet moment to remember Allah.</p></div>
+        <div class="dhikr-card">
+          <span class="pill"><span class="live-dot"></span><span data-i18n="dailyDhikr">DAILY DHIKR</span></span>
+          <p class="arabic dhikr-arabic" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ</p>
+          <h2 data-i18n="subhanAllah">Glory be to Allah</h2>
+          <p class="muted" data-i18n="dhikrTranslit">Subḥānallāh</p>
+          <div class="counter-ring"><span id="dhikrCount">0</span><small data-i18n="of33">OF 33</small></div>
+          <div class="counter-actions"><button class="secondary-btn" id="resetDhikr" data-i18n="reset">Reset</button><button class="primary-btn count-btn" id="countDhikr">+ <span data-i18n="count">Count</span></button></div>
+        </div>
+        <p class="notice" data-i18n="dhikrNote">This is a simple personal counter. Follow the authentic wording and counts taught by reliable sources.</p>
+      </section>
+
+      <section class="page" id="profilePage">
+        <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 data-i18n="myProgress">My Progress</h1><p class="muted" data-i18n="profileIntro">A record of the steps you have taken.</p></div>
+        <div class="profile-card"><div class="profile-avatar" id="profileInitial">A</div><div><strong id="profileName">Learner</strong><small data-i18n="learnerLabel">Islamic Learning Hub student</small></div><span class="profile-star">✦</span></div>
+        <div class="stats-grid"><div class="stat-card"><strong id="completedCount">0</strong><small data-i18n="lessonsDone">Lessons completed</small></div><div class="stat-card"><strong id="quizBest">0%</strong><small data-i18n="bestQuiz">Best quiz score</small></div><div class="stat-card"><strong id="savedCount">0</strong><small data-i18n="savedItems">Saved resources</small></div></div>
+        <h2 class="subheading" data-i18n="savedResources">Saved resources</h2><div id="savedResources" class="saved-list"><p class="empty-state" data-i18n="nothingSaved">You haven't saved anything yet.</p></div>
+        <button class="secondary-btn full-btn" id="resetProgress" data-i18n="resetProgress">Reset local learning progress</button>
+        <p class="notice">Your progress is stored locally on this device in this first version. It is not yet linked to a Telegram account.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small data-i18n="home">Home</small></button>
+      <button class="nav-item" data-go="courses"><span>▦</span><small data-i18n="learn">Learn</small></button>
+      <button class="nav-item" data-go="quiz"><span>✧</span><small data-i18n="quizNav">Quiz</small></button>
+      <button class="nav-item" data-go="adhkar"><span>☾</span><small data-i18n="adhkarNav">Adhkar</small></button>
+      <button class="nav-item" data-go="profile"><span>◎</span><small data-i18n="profile">Profile</small></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
