@@ -55,6 +55,7 @@
 
         <div class="section-heading"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="learningSpaces">Learning spaces</h2></div></div>
         <div class="feature-grid">
+          <button class="feature-card assistant-feature" data-go="assistant"><span class="feature-symbol">✧</span><span class="feature-title">AI Study Assistant</span><span class="feature-desc">Ask, learn and revise</span><span class="card-arrow">↗</span></button>
           <button class="feature-card quran" data-go="quran"><span class="feature-symbol">۞</span><span class="feature-title" data-i18n="quran">Quran & Tajweed</span><span class="feature-desc" data-i18n="quranDesc">Recitation foundations</span><span class="card-arrow">↗</span></button>
           <button class="feature-card library" data-go="library"><span class="feature-symbol">▤</span><span class="feature-title" data-i18n="library">Islamic Library</span><span class="feature-desc" data-i18n="libraryDesc">Books and reading</span><span class="card-arrow">↗</span></button>
           <button class="feature-card quiz" data-go="quiz"><span class="feature-symbol">✧</span><span class="feature-title" data-i18n="quizzes">Knowledge Quizzes</span><span class="feature-desc" data-i18n="quizDesc">Test what you learn</span><span class="card-arrow">↗</span></button>
@@ -68,6 +69,7 @@
       <section class="page" id="coursesPage">
         <div class="page-heading"><p class="eyebrow" data-i18n="learningSpaces">LEARNING SPACES</p><h1 data-i18n="allLearning">All learning</h1><p class="muted" data-i18n="allLearningSub">Choose a subject and grow at your own pace.</p></div>
         <div class="course-list">
+          <button class="course-row" data-go="assistant"><span class="course-icon">✧</span><span><strong>AI Study Assistant</strong><small>Ask questions in Arabic or Afaan Oromoo</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="quran"><span class="course-icon">۞</span><span><strong data-i18n="quran">Quran & Tajweed</strong><small data-i18n="quranDesc">Recitation foundations</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="library"><span class="course-icon">▤</span><span><strong data-i18n="library">Islamic Library</strong><small data-i18n="libraryDesc">Books and reading</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="quiz"><span class="course-icon">✧</span><span><strong data-i18n="quizzes">Knowledge Quizzes</strong><small data-i18n="quizDesc">Test what you learn</small></span><span class="row-arrow">↗</span></button>
@@ -140,6 +142,15 @@
         <p class="notice" data-i18n="dhikrNote">This is a simple personal counter. Follow the authentic wording and counts taught by reliable sources.</p>
       </section>
 
+
+      <section class="page" id="assistantPage">
+        <div class="page-heading"><p class="eyebrow">YOUR LEARNING COMPANION</p><h1>AI Study Assistant</h1><p class="muted">Ask in Arabic or Afaan Oromoo. Learn clearly, with care and references you can verify.</p></div>
+        <div class="ai-intro"><span class="ai-orb">✧</span><div><strong>Assalamu alaykum!</strong><p>I can explain Islamic concepts, help with Arabic, and create revision questions.</p></div></div>
+        <div class="ai-chips"><button class="filter-chip" data-prompt="Explain the five pillars of Islam in Afaan Oromoo.">Islam in Afaan Oromoo</button><button class="filter-chip" data-prompt="اشرح لي أركان الإسلام باللغة العربية بطريقة سهلة.">العربية</button><button class="filter-chip" data-prompt="Create five beginner revision questions about the Seerah in Afaan Oromoo.">Revision quiz</button></div>
+        <div class="ai-chat" id="aiChat" aria-live="polite"><div class="ai-message assistant-message"><strong>ILH Assistant</strong><p>What would you like to learn today?</p></div></div>
+        <form id="aiForm" class="ai-form"><textarea id="aiInput" rows="2" maxlength="2000" placeholder="Ask a question… / Gaaffii kee barreessi…" required></textarea><button class="primary-btn" id="aiSend" type="submit">Send ↗</button></form>
+        <p class="notice">Important: This assistant is for learning support, not a mufti. It may make mistakes. Verify Qur’an and Hadith quotations and ask qualified scholars about fatwas or personal religious rulings. Do not share private information.</p>
+      </section>
       <section class="page" id="profilePage">
         <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 data-i18n="myProgress">My Progress</h1><p class="muted" data-i18n="profileIntro">A record of the steps you have taken.</p></div>
         <div class="profile-card"><div class="profile-avatar" id="profileInitial">A</div><div><strong id="profileName">Learner</strong><small data-i18n="learnerLabel">Islamic Learning Hub student</small></div><span class="profile-star">✦</span></div>
