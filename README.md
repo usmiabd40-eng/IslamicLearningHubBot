@@ -49,3 +49,8 @@ Then visit `http://localhost:8000`.
 - Library entries and lesson text are starter samples. Add verified religious content, qualified review, and properly licensed books/audio before public release.
 - Arabic quiz content and translations are starter educational content; review wording and religious accuracy with qualified teachers before publishing.
 - Google Fonts are loaded from the internet. For fully offline use, bundle appropriately licensed font files locally.
+
+
+## Hosting
+
+Cloudflare Pages project: `islamic-learning-hub` (connected to this GitHub repository, production branch `main`).
