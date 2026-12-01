@@ -155,14 +155,14 @@
       </section>
 
       <section class="page" id="chatPage">
-        <div class="page-heading"><p class="eyebrow">LEARN TOGETHER</p><h1>Live Chat</h1><p class="muted">Connect with learners, discuss subjects and ask teachers.</p></div>
-        <div class="chat-mode-tabs"><button class="chat-mode active" data-chat-mode="groups">Groups</button><button class="chat-mode" data-chat-mode="dm">Private message</button></div>
+        <div class="page-heading"><p class="eyebrow">LEARN TOGETHER</p><h1 data-i18n="chatTitle">Live Chat</h1><p class="muted" data-i18n="chatDesc">Connect with learners, discuss subjects and ask teachers.</p></div>
+        <div class="chat-mode-tabs"><button class="chat-mode active" data-chat-mode="groups" data-i18n="chatGroups">Groups</button><button class="chat-mode" data-chat-mode="dm" data-i18n="chatPrivate">Private message</button></div>
         <div id="chatGroupsPanel"><div class="chat-room-tabs" id="chatRoomTabs"></div><div class="chat-room-heading"><div><strong id="chatRoomTitle">Student Lounge</strong><small id="chatRoomDescription">Meet other learners</small></div><span class="chat-live-pill"><i></i> LIVE</span></div></div>
-        <div id="chatDmPanel" hidden><form id="chatDmLookup" class="chat-lookup"><input id="chatUsername" maxlength="65" placeholder="Enter Telegram username (e.g. @username)" autocomplete="off" required/><button class="secondary-btn" type="submit">Find</button></form><p class="chat-helper">You can message students who have opened Islamic Learning Hub and visited Live Chat.</p><div id="chatTarget" class="chat-target" hidden></div></div>
+        <div id="chatDmPanel" hidden><form id="chatDmLookup" class="chat-lookup"><input id="chatUsername" maxlength="65" placeholder="Enter Telegram username (e.g. @username)" data-placeholder="chatUsernamePlaceholder" autocomplete="off" required/><button class="secondary-btn" type="submit" data-i18n="chatFind">Find</button></form><p class="chat-helper">You can message students who have opened Islamic Learning Hub and visited Live Chat.</p><div id="chatTarget" class="chat-target" hidden></div></div>
         <p id="chatStatus" class="chat-status" aria-live="polite">Connect to Telegram to join the conversation.</p>
         <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-empty">Choose a room to start learning together.</div></div>
-        <form id="chatComposer" class="chat-composer"><textarea id="chatMessage" rows="2" maxlength="1200" placeholder="Write a message…" required></textarea><button class="primary-btn" id="chatSend" type="submit">Send ↗</button></form>
-        <p class="notice">Be respectful. Do not share private information. Report inappropriate messages. Religious answers shared here are peer discussion, not verified fatwas; consult qualified scholars for personal rulings.</p>
+        <form id="chatComposer" class="chat-composer"><textarea id="chatMessage" rows="2" maxlength="1200" placeholder="Write a message…" data-placeholder="chatMessagePlaceholder" required></textarea><button class="primary-btn" id="chatSend" type="submit" data-i18n="chatSend">Send ↗</button></form>
+        <p class="notice" data-i18n="chatNotice">Be respectful. Do not share private information. Report inappropriate messages. Religious answers shared here are peer discussion, not verified fatwas; consult qualified scholars for personal rulings.</p>
       </section>
       <section class="page" id="profilePage">
         <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 data-i18n="myProgress">My Progress</h1><p class="muted" data-i18n="profileIntro">A record of the steps you have taken.</p></div>
