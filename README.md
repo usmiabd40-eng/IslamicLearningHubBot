@@ -12,6 +12,8 @@ A mobile-first Arabic + Afaan Oromoo Islamic learning web app designed to run in
 - Arabic vocabulary cards with Afaan Oromoo meanings
 - Daily dhikr counter (0–33)
 - Student profile and locally saved progress
+- Cloudflare D1 database for student records and cross-device learning progress
+- Server-side Telegram Mini App `initData` HMAC verification in Pages Functions
 - Telegram Mini Apps JavaScript SDK initialization
 
 ## Run locally
@@ -40,12 +42,22 @@ Then visit `http://localhost:8000`.
 3. Set the HTTPS Cloudflare Pages URL.
 4. Open the bot in Telegram and test the app.
 
-## Security and production notes
+## Configure secure cloud progress
 
-- The bot token is not used by this frontend. Never place a bot token in browser JavaScript.
-- This starter does not yet authenticate Telegram users on a backend. `initDataUnsafe` is used only to display a first name if Telegram supplies it. Do not trust it for authorization or account security.
-- Before adding accounts, payments, private student records, or cross-device synchronization, implement backend verification of Telegram `initData` using the official Telegram validation procedure.
-- Current progress uses browser `localStorage`; it stays on the current browser/device and can be cleared by the user.
+The backend is in `functions/api/progress.js`; the D1 schema is in `migrations/0001_student_progress.sql`. The Pages project uses a D1 binding named `DB`.
+
+Before cloud sync can authenticate Telegram students, add this secret in Cloudflare:
+
+1. Open **Workers & Pages** → **islamic-learning-hub**.
+2. Open **Settings** → **Variables and Secrets** (or **Bindings**, depending on the dashboard layout).
+3. Add a secret named `TELEGRAM_BOT_TOKEN`.
+4. Paste the bot token from BotFather into the secret value. Never put it in GitHub or browser code.
+5. Save and redeploy the production project.
+
+The API validates the raw Telegram Mini App `initData` signature on the server and rejects expired or invalid data. The browser's `initDataUnsafe` is used only for the display name, never as proof of identity. Progress is cached locally for a responsive experience and synchronized to D1 when Telegram verification succeeds.
+
+- Keep the bot token private. If it is ever exposed, revoke it through BotFather and replace the Cloudflare secret.
+- Do not collect payment or sensitive personal information until a separate security review is complete.
 - Library entries and lesson text are starter samples. Add verified religious content, qualified review, and properly licensed books/audio before public release.
 - Arabic quiz content and translations are starter educational content; review wording and religious accuracy with qualified teachers before publishing.
 - Google Fonts are loaded from the internet. For fully offline use, bundle appropriately licensed font files locally.
