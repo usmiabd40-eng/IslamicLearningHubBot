@@ -42,6 +42,22 @@ Then visit `http://localhost:8000`.
 3. Set the HTTPS Cloudflare Pages URL.
 4. Open the bot in Telegram and test the app.
 
+## Configure the AI Study Assistant
+
+The AI chat endpoint is `functions/api/ask.js`. It verifies Telegram Mini App `initData` on the server and calls Cloudflare Workers AI. The browser never receives an AI provider key or the Telegram bot token.
+
+Enable the model binding once in Cloudflare:
+
+1. Open **Workers & Pages** → **islamic-learning-hub** → **Settings**.
+2. Select the **Production** environment, then **Bindings** → **Add** → **Workers AI**.
+3. Set the variable name to exactly `AI`.
+4. Save and redeploy. If you also use preview deployments, add the same binding to **Preview**.
+5. Open the Mini App inside Telegram and choose **AI Study Assistant**.
+
+The current assistant uses `@cf/meta/llama-3.1-8b-instruct`. Workers AI usage may be subject to Cloudflare account limits and charges. If the binding is absent, the API returns a setup message rather than pretending the assistant is working.
+
+The assistant is an educational aid, not a source of fatwas. It is instructed not to invent Qur’an or Hadith citations and to refer personal religious rulings to qualified scholars. Review generated answers before relying on them.
+
 ## Configure secure cloud progress
 
 The backend is in `functions/api/progress.js`; the D1 schema is in `migrations/0001_student_progress.sql`. The Pages project uses a D1 binding named `DB`.
