@@ -144,12 +144,12 @@
 
 
       <section class="page" id="assistantPage">
-        <div class="page-heading"><p class="eyebrow">YOUR LEARNING COMPANION</p><h1>AI Study Assistant</h1><p class="muted">Ask in Arabic or Afaan Oromoo. Learn clearly, with care and references you can verify.</p></div>
-        <div class="ai-intro"><span class="ai-orb">✧</span><div><strong>Assalamu alaykum!</strong><p>I can explain Islamic concepts, help with Arabic, and create revision questions.</p></div></div>
-        <div class="ai-chips"><button class="filter-chip" data-prompt="Explain the five pillars of Islam in Afaan Oromoo.">Islam in Afaan Oromoo</button><button class="filter-chip" data-prompt="اشرح لي أركان الإسلام باللغة العربية بطريقة سهلة.">العربية</button><button class="filter-chip" data-prompt="Create five beginner revision questions about the Seerah in Afaan Oromoo.">Revision quiz</button></div>
+        <div class="page-heading"><p class="eyebrow">YOUR LEARNING COMPANION</p><h1 data-i18n="assistantTitle">AI Study Assistant</h1><p class="muted" data-i18n="assistantDesc">Ask in Arabic or Afaan Oromoo. Learn clearly, with care and references you can verify.</p></div>
+        <div class="ai-intro"><span class="ai-orb">✧</span><div><strong data-i18n="assistantWelcome">Assalamu alaykum!</strong><p data-i18n="assistantIntro">I can explain Islamic concepts, help with Arabic, and create revision questions.</p></div></div>
+        <div class="ai-chips"><button class="filter-chip" data-prompt="Explain the five pillars of Islam in Afaan Oromoo." data-i18n="assistantPromptOm">Islam in Afaan Oromoo</button><button class="filter-chip" data-prompt="اشرح لي أركان الإسلام باللغة العربية بطريقة سهلة." data-i18n="assistantPromptAr">العربية</button><button class="filter-chip" data-prompt="Create five beginner revision questions about the Seerah in Afaan Oromoo." data-i18n="assistantPromptQuiz">Revision quiz</button></div>
         <div class="ai-chat" id="aiChat" aria-live="polite"><div class="ai-message assistant-message"><strong>ILH Assistant</strong><p>What would you like to learn today?</p></div></div>
-        <form id="aiForm" class="ai-form"><textarea id="aiInput" rows="2" maxlength="2000" placeholder="Ask a question… / Gaaffii kee barreessi…" required></textarea><button class="primary-btn" id="aiSend" type="submit">Send ↗</button></form>
-        <p class="notice">Important: This assistant is for learning support, not a mufti. It may make mistakes. Verify Qur’an and Hadith quotations and ask qualified scholars about fatwas or personal religious rulings. Do not share private information.</p>
+        <form id="aiForm" class="ai-form"><textarea id="aiInput" rows="2" maxlength="2000" placeholder="Ask a question… / Gaaffii kee barreessi…" data-placeholder="assistantPlaceholder" required></textarea><button class="primary-btn" id="aiSend" type="submit" data-i18n="assistantSend">Send ↗</button></form>
+        <p class="notice" data-i18n="assistantDisclaimer">Important: This assistant is for learning support, not a mufti. It may make mistakes. Verify Qur’an and Hadith quotations and ask qualified scholars about fatwas or personal religious rulings. Do not share private information.</p>
       </section>
       <section class="page" id="profilePage">
         <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 data-i18n="myProgress">My Progress</h1><p class="muted" data-i18n="profileIntro">A record of the steps you have taken.</p></div>
