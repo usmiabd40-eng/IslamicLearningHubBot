@@ -58,6 +58,18 @@ The current assistant uses `@cf/meta/llama-3.1-8b-instruct`. Workers AI usage ma
 
 The assistant is an educational aid, not a source of fatwas. It is instructed not to invent Qur’an or Hadith citations and to refer personal religious rulings to qualified scholars. Review generated answers before relying on them.
 
+## Live Chat
+
+Live Chat is implemented in `functions/api/chat.js` and uses the existing D1 `DB` binding and Telegram Mini App signature verification. It includes public subject rooms, a student lounge, a teacher question room, private messages by Telegram username, message reporting, and basic per-user rate limits. The browser refreshes messages every four seconds while the chat is open; this first release uses polling rather than WebSockets.
+
+### Activate teacher accounts
+
+Add a Cloudflare Pages production environment variable named `TEACHER_TELEGRAM_IDS`. Its value is a comma-separated list of Telegram numeric user IDs for trusted teachers, for example `123456789,987654321`. Never use usernames as an authorization list and never publish this value in GitHub. Add the same variable to Preview if you use preview deployments.
+
+Students can send questions in **Ask a Teacher** even before teacher IDs are configured. For private messaging, the recipient must have opened the Mini App and visited Live Chat at least once so their Telegram username is registered.
+
+Messages are plain text, limited to 1,200 characters, and rate-limited. Users can report group messages. This is a starter community feature: assign trusted moderators and publish community rules before inviting a large public audience. Teacher identities must be verified by the platform owner.
+
 ## Configure secure cloud progress
 
 The backend is in `functions/api/progress.js`; the D1 schema is in `migrations/0001_student_progress.sql`. The Pages project uses a D1 binding named `DB`.
