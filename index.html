@@ -55,6 +55,7 @@
 
         <div class="section-heading"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="learningSpaces">Learning spaces</h2></div></div>
         <div class="feature-grid">
+          <button class="feature-card chat-feature" data-go="chat"><span class="feature-symbol">☏</span><span class="feature-title">Live Chat</span><span class="feature-desc">Students, teachers & groups</span><span class="card-arrow">↗</span></button>
           <button class="feature-card assistant-feature" data-go="assistant"><span class="feature-symbol">✧</span><span class="feature-title">AI Study Assistant</span><span class="feature-desc">Ask, learn and revise</span><span class="card-arrow">↗</span></button>
           <button class="feature-card quran" data-go="quran"><span class="feature-symbol">۞</span><span class="feature-title" data-i18n="quran">Quran & Tajweed</span><span class="feature-desc" data-i18n="quranDesc">Recitation foundations</span><span class="card-arrow">↗</span></button>
           <button class="feature-card library" data-go="library"><span class="feature-symbol">▤</span><span class="feature-title" data-i18n="library">Islamic Library</span><span class="feature-desc" data-i18n="libraryDesc">Books and reading</span><span class="card-arrow">↗</span></button>
@@ -69,6 +70,7 @@
       <section class="page" id="coursesPage">
         <div class="page-heading"><p class="eyebrow" data-i18n="learningSpaces">LEARNING SPACES</p><h1 data-i18n="allLearning">All learning</h1><p class="muted" data-i18n="allLearningSub">Choose a subject and grow at your own pace.</p></div>
         <div class="course-list">
+          <button class="course-row" data-go="chat"><span class="course-icon">☏</span><span><strong>Live Chat</strong><small>Students, teachers and subject groups</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="assistant"><span class="course-icon">✧</span><span><strong>AI Study Assistant</strong><small>Ask questions in Arabic or Afaan Oromoo</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="quran"><span class="course-icon">۞</span><span><strong data-i18n="quran">Quran & Tajweed</strong><small data-i18n="quranDesc">Recitation foundations</small></span><span class="row-arrow">↗</span></button>
           <button class="course-row" data-go="library"><span class="course-icon">▤</span><span><strong data-i18n="library">Islamic Library</strong><small data-i18n="libraryDesc">Books and reading</small></span><span class="row-arrow">↗</span></button>
@@ -151,6 +153,17 @@
         <form id="aiForm" class="ai-form"><textarea id="aiInput" rows="2" maxlength="2000" placeholder="Ask a question… / Gaaffii kee barreessi…" data-placeholder="assistantPlaceholder" required></textarea><button class="primary-btn" id="aiSend" type="submit" data-i18n="assistantSend">Send ↗</button></form>
         <p class="notice" data-i18n="assistantDisclaimer">Important: This assistant is for learning support, not a mufti. It may make mistakes. Verify Qur’an and Hadith quotations and ask qualified scholars about fatwas or personal religious rulings. Do not share private information.</p>
       </section>
+
+      <section class="page" id="chatPage">
+        <div class="page-heading"><p class="eyebrow">LEARN TOGETHER</p><h1>Live Chat</h1><p class="muted">Connect with learners, discuss subjects and ask teachers.</p></div>
+        <div class="chat-mode-tabs"><button class="chat-mode active" data-chat-mode="groups">Groups</button><button class="chat-mode" data-chat-mode="dm">Private message</button></div>
+        <div id="chatGroupsPanel"><div class="chat-room-tabs" id="chatRoomTabs"></div><div class="chat-room-heading"><div><strong id="chatRoomTitle">Student Lounge</strong><small id="chatRoomDescription">Meet other learners</small></div><span class="chat-live-pill"><i></i> LIVE</span></div></div>
+        <div id="chatDmPanel" hidden><form id="chatDmLookup" class="chat-lookup"><input id="chatUsername" maxlength="65" placeholder="Enter Telegram username (e.g. @username)" autocomplete="off" required/><button class="secondary-btn" type="submit">Find</button></form><p class="chat-helper">You can message students who have opened Islamic Learning Hub and visited Live Chat.</p><div id="chatTarget" class="chat-target" hidden></div></div>
+        <p id="chatStatus" class="chat-status" aria-live="polite">Connect to Telegram to join the conversation.</p>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-empty">Choose a room to start learning together.</div></div>
+        <form id="chatComposer" class="chat-composer"><textarea id="chatMessage" rows="2" maxlength="1200" placeholder="Write a message…" required></textarea><button class="primary-btn" id="chatSend" type="submit">Send ↗</button></form>
+        <p class="notice">Be respectful. Do not share private information. Report inappropriate messages. Religious answers shared here are peer discussion, not verified fatwas; consult qualified scholars for personal rulings.</p>
+      </section>
       <section class="page" id="profilePage">
         <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 data-i18n="myProgress">My Progress</h1><p class="muted" data-i18n="profileIntro">A record of the steps you have taken.</p></div>
         <div class="profile-card"><div class="profile-avatar" id="profileInitial">A</div><div><strong id="profileName">Learner</strong><small data-i18n="learnerLabel">Islamic Learning Hub student</small></div><span class="profile-star">✦</span></div>
@@ -164,6 +177,7 @@
     <nav class="bottom-nav" aria-label="Main navigation">
       <button class="nav-item active" data-go="home"><span>⌂</span><small data-i18n="home">Home</small></button>
       <button class="nav-item" data-go="courses"><span>▦</span><small data-i18n="learn">Learn</small></button>
+      <button class="nav-item" data-go="chat"><span>☏</span><small>Chat</small></button>
       <button class="nav-item" data-go="quiz"><span>✧</span><small data-i18n="quizNav">Quiz</small></button>
       <button class="nav-item" data-go="adhkar"><span>☾</span><small data-i18n="adhkarNav">Adhkar</small></button>
       <button class="nav-item" data-go="profile"><span>◎</span><small data-i18n="profile">Profile</small></button>
